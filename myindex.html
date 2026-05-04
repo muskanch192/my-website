@@ -1,0 +1,375 @@
+export default function ServiceHubWebsite() {
+  const showMessage = () => {
+    alert('Thank you for choosing ServiceHub!');
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    alert('Your service request has been submitted successfully!');
+  };
+
+  return (
+    <>
+      <style>{`
+        * {
+          margin: 0;
+          padding: 0;
+          box-sizing: border-box;
+          font-family: Arial, sans-serif;
+        }
+
+        body {
+          background: #f3f4f6;
+          color: #1f2937;
+          line-height: 1.6;
+        }
+
+        .container {
+          background: #f3f4f6;
+          min-height: 100vh;
+        }
+
+        header {
+          background: #1d4ed8;
+          color: white;
+          padding: 20px 8%;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          position: sticky;
+          top: 0;
+          z-index: 1000;
+        }
+
+        header h1 {
+          font-size: 32px;
+        }
+
+        nav a {
+          color: white;
+          margin-left: 20px;
+          text-decoration: none;
+          font-size: 18px;
+          transition: 0.3s;
+        }
+
+        nav a:hover {
+          color: #fde047;
+        }
+
+        .hero {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+          gap: 40px;
+          align-items: center;
+          padding: 80px 8%;
+          background: white;
+        }
+
+        .hero-text h2 {
+          font-size: 50px;
+          margin-bottom: 20px;
+        }
+
+        .hero-text p {
+          font-size: 18px;
+          color: #6b7280;
+          margin-bottom: 30px;
+        }
+
+        .btn {
+          background: #1d4ed8;
+          color: white;
+          border: none;
+          padding: 15px 30px;
+          border-radius: 12px;
+          font-size: 18px;
+          cursor: pointer;
+          transition: 0.3s;
+        }
+
+        .btn:hover {
+          background: #1e40af;
+        }
+
+        .hero img {
+          width: 100%;
+          border-radius: 20px;
+          box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        section {
+          padding: 80px 8%;
+        }
+
+        .section-title {
+          text-align: center;
+          margin-bottom: 50px;
+        }
+
+        .section-title h3 {
+          font-size: 40px;
+          margin-bottom: 10px;
+        }
+
+        .section-title p {
+          color: #6b7280;
+          font-size: 18px;
+        }
+
+        .services {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+          gap: 30px;
+        }
+
+        .card {
+          background: white;
+          border-radius: 20px;
+          overflow: hidden;
+          box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+          transition: 0.3s;
+        }
+
+        .card:hover {
+          transform: translateY(-10px);
+        }
+
+        .card img {
+          width: 100%;
+          height: 250px;
+          object-fit: cover;
+        }
+
+        .card-content {
+          padding: 25px;
+          text-align: center;
+        }
+
+        .card-content .icon {
+          font-size: 50px;
+          margin-bottom: 15px;
+        }
+
+        .card-content h4 {
+          font-size: 28px;
+          margin-bottom: 10px;
+        }
+
+        .card-content p {
+          color: #6b7280;
+          margin-bottom: 20px;
+        }
+
+        .about-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+          gap: 30px;
+        }
+
+        .about-box {
+          background: white;
+          padding: 30px;
+          border-radius: 20px;
+          text-align: center;
+          box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .about-box h4 {
+          margin-bottom: 10px;
+          font-size: 24px;
+        }
+
+        .contact {
+          background: #1d4ed8;
+          color: white;
+          text-align: center;
+        }
+
+        .contact-form {
+          background: white;
+          color: #1f2937;
+          padding: 40px;
+          border-radius: 20px;
+          max-width: 900px;
+          margin: 40px auto 0;
+        }
+
+        .form-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+          gap: 20px;
+        }
+
+        input,
+        textarea {
+          width: 100%;
+          padding: 14px;
+          border: 1px solid #d1d5db;
+          border-radius: 10px;
+          font-size: 16px;
+        }
+
+        textarea {
+          margin-top: 20px;
+          resize: none;
+        }
+
+        footer {
+          background: #111827;
+          color: #d1d5db;
+          text-align: center;
+          padding: 20px;
+        }
+
+        @media (max-width: 768px) {
+          .hero-text h2 {
+            font-size: 38px;
+          }
+
+          header {
+            flex-direction: column;
+            gap: 10px;
+          }
+        }
+      `}</style>
+
+      <div className="container">
+        <header>
+          <h1>ServiceHub</h1>
+          <nav>
+            <a href="#services">Services</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+          </nav>
+        </header>
+
+        <section className="hero">
+          <div className="hero-text">
+            <h2>Trusted Home Services at Your Doorstep</h2>
+            <p>
+              Book skilled painters, plumbers, and electricians for your home and office needs with fast and reliable service.
+            </p>
+            <button className="btn" onClick={showMessage}>
+              Book a Service
+            </button>
+          </div>
+
+          <div>
+            <img
+              src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=1200&auto=format&fit=crop"
+              alt="Home Services"
+            />
+          </div>
+        </section>
+
+        <section id="services">
+          <div className="section-title">
+            <h3>Our Services</h3>
+            <p>Skilled professionals available for all your home maintenance needs.</p>
+          </div>
+
+          <div className="services">
+            <div className="card">
+              <img
+                src="https://images.unsplash.com/photo-1562259949-e8e7689d7828?q=80&w=1200&auto=format&fit=crop"
+                alt="Painter"
+              />
+              <div className="card-content">
+                <div className="icon">🎨</div>
+                <h4>Painter</h4>
+                <p>
+                  Professional wall painting, texture design, and home renovation painting services.
+                </p>
+                <button className="btn">Hire Now</button>
+              </div>
+            </div>
+
+            <div className="card">
+              <img
+                src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?q=80&w=1200&auto=format&fit=crop"
+                alt="Plumber"
+              />
+              <div className="card-content">
+                <div className="icon">🔧</div>
+                <h4>Plumber</h4>
+                <p>
+                  Expert plumbing solutions for leakage, fittings, bathroom repairs, and installations.
+                </p>
+                <button className="btn">Hire Now</button>
+              </div>
+            </div>
+
+            <div className="card">
+              <img
+                src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?q=80&w=1200&auto=format&fit=crop"
+                alt="Electrician"
+              />
+              <div className="card-content">
+                <div className="icon">💡</div>
+                <h4>Electrician</h4>
+                <p>
+                  Reliable electrical repair, wiring, fan installation, and maintenance services.
+                </p>
+                <button className="btn">Hire Now</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="about">
+          <div className="section-title">
+            <h3>Why Choose Us?</h3>
+          </div>
+
+          <div className="about-grid">
+            <div className="about-box">
+              <h4>Verified Experts</h4>
+              <p>All professionals are background verified and highly experienced.</p>
+            </div>
+
+            <div className="about-box">
+              <h4>Affordable Pricing</h4>
+              <p>Transparent pricing with no hidden charges for any service.</p>
+            </div>
+
+            <div className="about-box">
+              <h4>Quick Support</h4>
+              <p>Fast booking and customer support available whenever you need help.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="contact" className="contact">
+          <div className="section-title">
+            <h3>Contact Us</h3>
+            <p>Need urgent help? Get in touch with our team today.</p>
+          </div>
+
+          <div className="contact-form">
+            <form id="serviceForm" onSubmit={handleSubmit}>
+              <div className="form-grid">
+                <input type="text" placeholder="Your Full Name" required />
+                <input type="email" placeholder="Your Email" required />
+                <input type="tel" placeholder="Mobile Number" required />
+                <input type="text" placeholder="Aadhar Number" />
+                <input type="text" placeholder="PAN Number" />
+                <input type="file" />
+              </div>
+
+              <textarea rows="5" placeholder="Describe your requirement"></textarea>
+
+              <button type="submit" className="btn" style={{ marginTop: '20px' }}>
+                Submit Request
+              </button>
+            </form>
+          </div>
+        </section>
+
+        <footer>
+          <p>© 2026 ServiceHub. All rights reserved.</p>
+        </footer>
+      </div>
+    </>
+  );
+}
